@@ -28,4 +28,4 @@ function movement(){let root=$('movement');root.replaceChildren();let c=$('map')
 function download(name,content,type){let u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('json').onclick=()=>download('tennis-session.json',JSON.stringify(data,null,2),'application/json');$('csv').onclick=()=>{let keys=['t','player','side','stroke','role','variation','placement','attempt','outcome','depth','direction','confirmed','source','note'];let esc=x=>'"'+String(x??'').replaceAll('"','""')+'"';download('tennis-codes.csv',[keys.join(','),...data.shots.map(s=>keys.map(k=>esc(s[k])).join(','))].join('\n'),'text/csv')};
 window.addEventListener('DOMContentLoaded',()=>read().then(r=>{if(r?.data)load(r.data,r.video||null);else render()}).catch(e=>{$('status').textContent='Local session unavailable; import JSON.';render()}));
-</script><script src="tennis-core.js"></script><script src="coding-studio.js"></script></html>
+</script><script src="desktop-env.js"></script><script src="tennis-core.js"></script><script src="coding-studio.js"></script></html>
